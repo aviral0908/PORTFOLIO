@@ -12,15 +12,19 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body id="top">
+  <body id="top" class="portfolio-loading">
+    <div id="initialLoader" class="initial-loader" aria-live="polite">
+      <div class="loader-spinner" aria-hidden="true"></div>
+      <span>Loading portfolio...</span>
+    </div>
     <!-- =======================================================================
          1. STICKY NAVBAR & MOBILE DRAWER
     ======================================================================= -->
     <header class="navbar">
       <div class="container navbar-inner">
         <a href="#top" class="brand">
-          <span class="brand-badge" id="navInitials">AM</span>
-          <span class="brand-name" id="navName">Aarav Mehta</span>
+          <span class="brand-badge" id="navInitials"></span>
+          <span class="brand-name" id="navName"></span>
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
@@ -130,7 +134,7 @@
           <div class="hero-text">
             <div class="badge-row" id="heroBadges"></div>
             <h1 class="hero-title">
-              Hi, I&apos;m <span class="gradient-text" id="heroName">Aarav Mehta</span>
+              Hi, I&apos;m <span class="gradient-text" id="heroName"></span>
             </h1>
             <p class="hero-role" id="heroRole"></p>
             <p class="hero-bio" id="heroShortBio"></p>
@@ -354,7 +358,7 @@
     <footer class="footer">
       <div class="container footer-inner">
         <div>
-          <strong id="footerName">Aarav Mehta</strong>
+          <strong id="footerName"></strong>
           <p class="footer-note" id="footerNote"></p>
         </div>
         <div class="footer-links">

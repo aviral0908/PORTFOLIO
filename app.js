@@ -447,7 +447,11 @@
         SUPABASE_CONFIG.table
       )}?id=eq.1&select=content`;
 
-      const res = await fetch(endpoint, { headers: this.headers });
+      const fetchOpts = { headers: this.headers };
+      if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+        fetchOpts.signal = AbortSignal.timeout(8000);
+      }
+      const res = await fetch(endpoint, fetchOpts);
       if (!res.ok) {
         const errBody = await res.text();
         throw new Error(`Supabase read failed (${res.status}): ${errBody}`);
@@ -687,6 +691,15 @@
     localStorage.setItem(STORAGE_KEYS.pinHash, await hashPin(newPin));
   }
 
+  function readCachedPortfolio() {
+    try {
+      const cached = localStorage.getItem(STORAGE_KEYS.localCache);
+      return cached ? normalizePortfolio(JSON.parse(cached)) : null;
+    } catch {
+      return null;
+    }
+  }
+
   async function loadInitialPortfolio() {
     try {
       const remoteData = await SupabaseAPI.fetchPortfolio();
@@ -701,8 +714,7 @@
         };
       } else {
         // Table exists, row id=1 empty: seed with defaults or local cache
-        const cached = localStorage.getItem(STORAGE_KEYS.localCache);
-        state.portfolio = cached ? normalizePortfolio(JSON.parse(cached)) : createDefaultPortfolio();
+        state.portfolio = readCachedPortfolio() || createDefaultPortfolio();
         state.storage = {
           provider: 'supabase',
           label: `Supabase Ready (${SUPABASE_CONFIG.table})`,
@@ -711,8 +723,7 @@
         };
       }
     } catch (err) {
-      const cached = localStorage.getItem(STORAGE_KEYS.localCache);
-      state.portfolio = cached ? normalizePortfolio(JSON.parse(cached)) : createDefaultPortfolio();
+      state.portfolio = readCachedPortfolio() || createDefaultPortfolio();
       state.storage = {
         provider: 'local-fallback',
         label: 'Supabase Table Setup Pending',
@@ -2557,6 +2568,12 @@
     });
   }
 
+  function finishInitialReveal() {
+    document.body.classList.remove('portfolio-loading');
+    const loader = $('initialLoader');
+    if (loader) loader.remove();
+  }
+
   async function init() {
     const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -2565,9 +2582,22 @@
     state.isAdmin = sessionStorage.getItem(STORAGE_KEYS.sessionUnlocked) === 'true';
 
     bindEvents();
-    renderAll(); // Instant initial paint
-    await loadInitialPortfolio();
-    renderAll(); // Paint latest Supabase portfolio_data
+
+    // Paint cached portfolio immediately for returning visitors; otherwise wait for
+    // Supabase before revealing so the starter template never flashes for 1-2s.
+    const cachedPortfolio = readCachedPortfolio();
+    if (cachedPortfolio) {
+      state.portfolio = cachedPortfolio;
+      renderAll();
+      finishInitialReveal();
+    }
+
+    try {
+      await loadInitialPortfolio();
+      renderAll();
+    } finally {
+      finishInitialReveal();
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);

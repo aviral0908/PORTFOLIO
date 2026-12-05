@@ -94,6 +94,47 @@ img {
   display: none !important;
 }
 
+body.portfolio-loading header,
+body.portfolio-loading main,
+body.portfolio-loading footer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.initial-loader {
+  display: none;
+}
+
+body.portfolio-loading .initial-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--bg);
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.loader-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spinLoader 0.75s linear infinite;
+}
+
+@keyframes spinLoader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .container {
   width: 100%;
   max-width: 1200px;
