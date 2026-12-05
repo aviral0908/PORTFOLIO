@@ -1,0 +1,17 @@
+{
+  "name": "modern-dynamic-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Modern 100% responsive personal portfolio (HTML5 + CSS3 + Vanilla JS) with protected No-Code Admin Mode, Supabase persistence, and JSON backup.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "check": "node --check app.js && node --check server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

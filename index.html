@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <!-- =======================================================================
+         1. STICKY NAVBAR & MOBILE DRAWER
+    ======================================================================= -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#top" class="brand">
+          <span class="brand-badge" id="navInitials">AM</span>
+          <span class="brand-name" id="navName">Aarav Mehta</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#timeline">Experience</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="icon-btn"
+            aria-label="Toggle Dark or Light Mode"
+            title="Toggle Dark / Light Mode"
+          >
+            <span id="themeIcon"></span>
+          </button>
+
+          <button type="button" id="navResumeBtn" class="btn btn-primary btn-sm hide-xs">
+            <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Resume</span>
+          </button>
+
+          <!-- Subtle Edit Lock Button (Visitors see clean lock icon; Admin sees Panel + Lock) -->
+          <button
+            type="button"
+            id="navUnlockBtn"
+            class="btn btn-outline btn-sm"
+            title="Unlock Edit / Admin Mode (Ctrl+Shift+E)"
+          >
+            <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span class="hide-sm">Edit</span>
+          </button>
+
+          <div id="navAdminGroup" class="admin-nav-group hidden">
+            <button type="button" id="navAdminPanelBtn" class="btn btn-emerald btn-sm">
+              Admin Panel
+            </button>
+            <button
+              type="button"
+              id="navLockBtn"
+              class="icon-btn"
+              title="Lock / Exit Edit Mode"
+              aria-label="Lock Edit Mode"
+            >
+              <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+              </svg>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="icon-btn show-mobile-only"
+            aria-label="Toggle Menu"
+          >
+            <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenu" class="mobile-menu hidden">
+        <nav class="mobile-nav-grid">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#timeline">Experience</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button type="button" id="mobileResumeBtn" class="btn btn-primary btn-full">
+          Download Resume
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <!-- =====================================================================
+           2. HERO / PROFILE SECTION
+      ===================================================================== -->
+      <section id="about" class="hero-section bg-grid">
+        <div class="blob blob-1" aria-hidden="true"></div>
+        <div class="blob blob-2" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <div class="badge-row" id="heroBadges"></div>
+            <h1 class="hero-title">
+              Hi, I&apos;m <span class="gradient-text" id="heroName">Aarav Mehta</span>
+            </h1>
+            <p class="hero-role" id="heroRole"></p>
+            <p class="hero-bio" id="heroShortBio"></p>
+            <p class="hero-about" id="heroAboutBio"></p>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">
+                Explore Projects
+                <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <button type="button" id="heroResumeBtn" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download Resume
+              </button>
+              <a href="#contact" class="btn btn-ghost">Let&apos;s Talk</a>
+            </div>
+
+            <div class="social-row" id="heroSocials"></div>
+          </div>
+
+          <div class="hero-card-wrap">
+            <div class="profile-card">
+              <div class="profile-photo-box" id="heroPhotoBox"></div>
+              <div class="highlights-grid" id="heroHighlights"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           3. SERVICES SECTION
+      ===================================================================== -->
+      <section id="services" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Services</span>
+              <h2 class="section-title">How I Can Help You Build</h2>
+              <p class="section-sub">
+                End-to-end engineering from clean visual design to reliable backend deployment.
+              </p>
+            </div>
+            <div id="servicesAdminBtn"></div>
+          </div>
+          <div id="servicesGrid" class="grid-4"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           4. SKILLS SECTION
+      ===================================================================== -->
+      <section id="skills" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Skills &amp; Stack</span>
+              <h2 class="section-title">Technologies I Work With</h2>
+            </div>
+            <div id="skillsAdminBtn"></div>
+          </div>
+          <div id="skillFilters" class="filter-row"></div>
+          <div id="skillsGrid" class="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           5. WEBSITES / PROJECTS SECTION (Problem-Solution + Live & GitHub)
+      ===================================================================== -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Websites &amp; Projects</span>
+              <h2 class="section-title">Featured Work &amp; Case Studies</h2>
+              <p class="section-sub">
+                Real-world web products engineered with clear problem-to-solution architecture.
+              </p>
+            </div>
+            <div id="projectsAdminBtn"></div>
+          </div>
+
+          <div class="projects-toolbar">
+            <div id="projectFilters" class="filter-row"></div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" class="icon search-icon" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="projectSearchInput"
+                placeholder="Search project or tech..."
+                aria-label="Search projects"
+              />
+            </div>
+          </div>
+
+          <div id="projectsGrid" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           6. EXPERIENCE & EDUCATION TIMELINE
+      ===================================================================== -->
+      <section id="timeline" class="section section-alt">
+        <div class="container container-narrow">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Journey</span>
+              <h2 class="section-title">Experience &amp; Education</h2>
+            </div>
+            <div class="head-controls">
+              <div id="timelineFilters" class="filter-row"></div>
+              <div id="timelineAdminBtn"></div>
+            </div>
+          </div>
+          <div id="timelineList" class="timeline-list"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           7. ACHIEVEMENTS & CERTIFICATIONS
+      ===================================================================== -->
+      <section id="achievements" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Credentials &amp; Recognition</span>
+              <h2 class="section-title">Achievements &amp; Certifications</h2>
+            </div>
+            <div id="achievementsAdminBtn"></div>
+          </div>
+          <div id="achievementsGrid" class="grid-3"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           8. TESTIMONIALS
+      ===================================================================== -->
+      <section id="testimonials" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Social Proof</span>
+              <h2 class="section-title">What Clients &amp; Peers Say</h2>
+            </div>
+            <div id="testimonialsAdminBtn"></div>
+          </div>
+          <div id="testimonialsGrid" class="grid-3"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           9. CONTACT DETAILS & CONTACT FORM
+      ===================================================================== -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Get In Touch</span>
+              <h2 class="section-title">Let&apos;s Build Something Together</h2>
+              <p class="section-sub">
+                Have a website idea, freelance project, or role in mind? Drop a message below.
+              </p>
+            </div>
+            <div id="contactAdminBtn"></div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="card contact-info-card" id="contactInfoCard"></div>
+
+            <form id="contactForm" class="card contact-form-card">
+              <h3 class="card-title">Send a Direct Message</h3>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="contactFormName">Your Name *</label>
+                  <input id="contactFormName" type="text" required placeholder="John Doe" />
+                </div>
+                <div class="field">
+                  <label for="contactFormEmail">Email Address *</label>
+                  <input id="contactFormEmail" type="email" required placeholder="you@example.com" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="contactFormSubject">Subject</label>
+                <input
+                  id="contactFormSubject"
+                  type="text"
+                  placeholder="Website project, freelance inquiry, or collaboration"
+                />
+              </div>
+              <div class="field">
+                <label for="contactFormMessage">Message *</label>
+                <textarea
+                  id="contactFormMessage"
+                  rows="5"
+                  required
+                  placeholder="Tell me about your project goals, timeline, and requirements..."
+                ></textarea>
+              </div>
+              <div id="contactFormFeedback" class="alert hidden"></div>
+              <button type="submit" id="contactSubmitBtn" class="btn btn-primary">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================================
+         10. FOOTER
+    ======================================================================= -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong id="footerName">Aarav Mehta</strong>
+          <p class="footer-note" id="footerNote"></p>
+        </div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <button type="button" id="footerAdminBtn" class="btn btn-outline btn-xs">
+            Admin Mode
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =======================================================================
+         PROJECT CASE STUDY MODAL
+    ======================================================================= -->
+    <div id="caseStudyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-lg">
+        <div class="modal-header">
+          <div>
+            <div class="case-meta" id="caseMeta"></div>
+            <h3 class="modal-title" id="caseTitle"></h3>
+          </div>
+          <button type="button" id="closeCaseStudyBtn" class="icon-btn" aria-label="Close">
+            ✕
+          </button>
+        </div>
+        <div id="caseBody" class="case-body"></div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         ADMIN UNLOCK MODAL (Protected by PIN / Password)
+    ======================================================================= -->
+    <div id="unlockModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card modal-sm">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Unlock Edit / Admin Mode</h3>
+            <p class="modal-sub">No-code live portfolio management</p>
+          </div>
+          <button type="button" id="closeUnlockBtn" class="icon-btn" aria-label="Close">
+            ✕
+          </button>
+        </div>
+        <form id="unlockForm" class="stack-md">
+          <div class="field">
+            <label for="unlockPasswordInput">Admin PIN / Password</label>
+            <input
+              id="unlockPasswordInput"
+              type="password"
+              required
+              placeholder="Enter PIN or password"
+              autocomplete="current-password"
+            />
+          </div>
+          <div id="unlockError" class="alert alert-error hidden"></div>
+          <div class="modal-actions">
+            <button type="button" id="cancelUnlockBtn" class="btn btn-outline btn-sm">
+              Cancel
+            </button>
+            <button type="submit" id="submitUnlockBtn" class="btn btn-primary btn-sm">
+              Unlock Editor
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         FLOATING ADMIN TOOLBAR (Only visible when Admin Mode is unlocked)
+    ======================================================================= -->
+    <div id="adminFloatingBar" class="admin-floating-bar hidden">
+      <div class="admin-bar-left">
+        <span class="status-pill">● Edit Mode Active</span>
+        <span id="storageBadge" class="storage-badge">Supabase Cloud</span>
+      </div>
+      <div class="admin-bar-actions">
+        <button type="button" id="barOpenPanelBtn" class="btn btn-primary btn-xs">
+          Admin Panel
+        </button>
+        <button type="button" id="barExportBtn" class="btn btn-dark btn-xs">
+          Export JSON
+        </button>
+        <button type="button" id="barLockBtn" class="btn btn-danger-outline btn-xs">
+          Lock
+        </button>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         ADMIN NO-CODE DRAWER PANEL (Only visible when Admin Mode is unlocked)
+    ======================================================================= -->
+    <aside id="adminDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <h2 class="drawer-title">Portfolio No-Code Admin Panel</h2>
+            <p class="drawer-sub">
+              Changes save permanently to Supabase &amp; appear immediately for all visitors.
+            </p>
+          </div>
+          <button type="button" id="closeDrawerBtn" class="icon-btn" aria-label="Close Drawer">
+            ✕
+          </button>
+        </div>
+
+        <div id="drawerTabs" class="drawer-tabs"></div>
+        <div id="drawerBody" class="drawer-body"></div>
+      </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
