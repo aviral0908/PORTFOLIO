@@ -231,6 +231,28 @@ export function validateContactSubmission(body) {
   };
 }
 
+export function validateReviewSubmission(body) {
+  const name = cleanStr(body?.name, '', 100);
+  const role = cleanStr(body?.role, 'Client', 100) || 'Client';
+  const company = cleanStr(body?.company, '', 100);
+  const quote = cleanStr(body?.quote, '', 1200);
+  const numericRating = Number(body?.rating);
+  const rating = Number.isFinite(numericRating)
+    ? Math.min(5, Math.max(1, Math.round(numericRating)))
+    : 5;
+
+  if (!name || name.length < 2) {
+    return { error: 'Please enter your name (at least 2 characters).' };
+  }
+  if (!quote || quote.length < 10) {
+    return { error: 'Please enter a review (at least 10 characters).' };
+  }
+
+  return {
+    data: { name, role, company, rating, avatarUrl: '', quote },
+  };
+}
+
 const ALLOWED_MIME_EXTENSIONS = {
   'image/png': 'png',
   'image/jpeg': 'jpg',

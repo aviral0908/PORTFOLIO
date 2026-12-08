@@ -324,6 +324,7 @@
     editingItemId: null, // 'new' | item.id | null
     saving: false,
     messages: [],
+    reviewRating: 5,
   };
 
   function $(id) {
@@ -2456,6 +2457,117 @@
       state.projectSearch = e.target.value;
       renderProjects();
     });
+
+    // Public Client / Peer Review Star Picker & Submission
+    function updateReviewStars(rating) {
+      state.reviewRating = Math.min(5, Math.max(1, Number(rating) || 5));
+      const picker = $('reviewStarPicker');
+      if (!picker) return;
+      picker.querySelectorAll('.star-btn').forEach((btn) => {
+        const val = Number(btn.dataset.rate || 0);
+        btn.classList.toggle('active', val <= state.reviewRating);
+      });
+    }
+
+    const starPicker = $('reviewStarPicker');
+    if (starPicker) {
+      starPicker.addEventListener('click', (e) => {
+        const starBtn = e.target.closest('.star-btn');
+        if (starBtn && starBtn.dataset.rate) {
+          updateReviewStars(Number(starBtn.dataset.rate));
+        }
+      });
+    }
+
+    const jumpReviewBtn = $('jumpReviewBtn');
+    if (jumpReviewBtn) {
+      jumpReviewBtn.addEventListener('click', () => {
+        setTimeout(() => $('reviewName')?.focus(), 250);
+      });
+    }
+
+    const reviewForm = $('clientReviewForm');
+    if (reviewForm) {
+      reviewForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fb = $('reviewFeedback');
+        const btn = $('reviewSubmitBtn');
+        fb.className = 'alert hidden';
+
+        const name = $('reviewName').value.trim();
+        const role = $('reviewRole').value.trim() || 'Client';
+        const company = $('reviewCompany').value.trim();
+        const quote = $('reviewQuote').value.trim();
+
+        if (name.length < 2) {
+          fb.className = 'alert alert-error';
+          fb.textContent = 'Please enter your name (at least 2 characters).';
+          return;
+        }
+        if (quote.length < 10) {
+          fb.className = 'alert alert-error';
+          fb.textContent = 'Please write at least 10 characters in your review.';
+          return;
+        }
+
+        const newReview = {
+          id: createId('test'),
+          name,
+          role,
+          company,
+          rating: state.reviewRating || 5,
+          avatarUrl: '',
+          quote,
+        };
+
+        btn.disabled = true;
+        btn.textContent = 'Publishing...';
+
+        try {
+          let savedPortfolio = null;
+          try {
+            const latest = (await SupabaseAPI.fetchPortfolio()) || state.portfolio;
+            const nextPortfolio = normalizePortfolio({
+              ...latest,
+              testimonials: [newReview, ...(latest.testimonials || [])],
+            });
+            savedPortfolio = await SupabaseAPI.savePortfolio(nextPortfolio);
+          } catch (sbErr) {
+            if (isLocalServerMode()) {
+              const apiRes = await fetch('/api/testimonials', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, role, company, rating: newReview.rating, quote }),
+              });
+              const apiJson = await apiRes.json().catch(() => ({}));
+              if (!apiRes.ok) throw new Error(apiJson.error || sbErr.message);
+              savedPortfolio = normalizePortfolio(apiJson.portfolio);
+            } else {
+              throw sbErr;
+            }
+          }
+
+          state.portfolio = savedPortfolio;
+          localStorage.setItem(STORAGE_KEYS.localCache, JSON.stringify(savedPortfolio));
+          renderTestimonials();
+          if (state.drawerOpen && state.activeTab === 'testimonials') {
+            renderDrawerBody();
+          }
+
+          reviewForm.reset();
+          updateReviewStars(5);
+          fb.className = 'alert alert-success';
+          fb.textContent = 'Thank you! Your review has been published live.';
+          showToast('Review published live!');
+        } catch (err) {
+          fb.className = 'alert alert-error';
+          fb.textContent = err.message || 'Could not publish review right now.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Publish Review';
+        }
+      });
+    }
 
     // Contact Form submission
     $('contactForm').addEventListener('submit', async (e) => {

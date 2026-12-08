@@ -17,6 +17,7 @@ import {
 import {
   sanitizePortfolioPayload,
   validateContactSubmission,
+  validateReviewSubmission,
   validateUploadPayload,
 } from './validation.js';
 
@@ -192,6 +193,29 @@ async function startServer() {
     } catch (err) {
       console.error('POST /api/contact error:', err);
       return res.status(500).json({ error: 'Could not save message.' });
+    }
+  });
+
+  // Public: Submit a client/peer review directly on the Testimonials section
+  app.post('/api/testimonials', async (req, res) => {
+    try {
+      const validated = validateReviewSubmission(req.body);
+      if (validated.error) return res.status(400).json({ error: validated.error });
+
+      const current = await store.getPortfolio();
+      const newReview = {
+        id: `test-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        ...validated.data,
+      };
+      const nextPortfolio = sanitizePortfolioPayload({
+        ...current,
+        testimonials: [newReview, ...(Array.isArray(current.testimonials) ? current.testimonials : [])],
+      });
+      const saved = await store.savePortfolio(nextPortfolio);
+      return res.status(201).json({ ok: true, testimonial: newReview, portfolio: saved });
+    } catch (err) {
+      console.error('POST /api/testimonials error:', err);
+      return res.status(500).json({ error: 'Could not publish review. Please try again.' });
     }
   });
 

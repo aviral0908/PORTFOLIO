@@ -8,7 +8,7 @@
 
   <meta name="author" content="Aviral Shukla" />
 
-  <meta property="og:title" content="Aviral Shukla | Personal Portfolio" />
+  <meta property="og:title" content="Aviral Shukla | Personal Portfolio"/>
    
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -286,7 +286,7 @@
       </section>
 
       <!-- =====================================================================
-           8. TESTIMONIALS
+           8. TESTIMONIALS (Open for Client & Peer Reviews)
       ===================================================================== -->
       <section id="testimonials" class="section section-alt">
         <div class="container">
@@ -295,9 +295,68 @@
               <span class="eyebrow">Social Proof</span>
               <h2 class="section-title">What Clients &amp; Peers Say</h2>
             </div>
-            <div id="testimonialsAdminBtn"></div>
+            <div class="head-controls">
+              <a href="#clientReviewCard" id="jumpReviewBtn" class="btn btn-outline btn-sm">
+                ✍️ Leave a Review
+              </a>
+              <div id="testimonialsAdminBtn"></div>
+            </div>
           </div>
           <div id="testimonialsGrid" class="grid-3"></div>
+
+          <!-- Public Client / Peer Review Submission Card (Always Open) -->
+          <div id="clientReviewCard" class="card review-card">
+            <div class="review-card-head">
+              <div>
+                <h3 class="card-title">Leave a Client or Peer Review</h3>
+                <p class="section-sub" style="margin-top:0.25rem;font-size:0.86rem">
+                  Worked or collaborated with me? Share your honest feedback — it goes live here immediately.
+                </p>
+              </div>
+              <div class="star-picker-wrap">
+                <span class="contact-label">Your Rating</span>
+                <div id="reviewStarPicker" class="star-picker" role="radiogroup" aria-label="Rating">
+                  <button type="button" class="star-btn active" data-rate="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn active" data-rate="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn active" data-rate="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn active" data-rate="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn active" data-rate="5" aria-label="5 stars">★</button>
+                </div>
+              </div>
+            </div>
+
+            <form id="clientReviewForm" class="stack-md">
+              <div class="form-row-3">
+                <div class="field">
+                  <label for="reviewName">Your Name *</label>
+                  <input id="reviewName" type="text" required placeholder="e.g. Riya Deshmukh" />
+                </div>
+                <div class="field">
+                  <label for="reviewRole">Your Role / Title</label>
+                  <input id="reviewRole" type="text" placeholder="e.g. Founder, Colleague, Client" />
+                </div>
+                <div class="field">
+                  <label for="reviewCompany">Company / Organization</label>
+                  <input id="reviewCompany" type="text" placeholder="Optional" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="reviewQuote">Your Review / Feedback *</label>
+                <textarea
+                  id="reviewQuote"
+                  rows="3"
+                  required
+                  placeholder="Share how was your experience working together..."
+                ></textarea>
+              </div>
+              <div id="reviewFeedback" class="alert hidden"></div>
+              <div class="review-submit-row">
+                <button type="submit" id="reviewSubmitBtn" class="btn btn-primary">
+                  Publish Review
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </section>
 
