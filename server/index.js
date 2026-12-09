@@ -41,6 +41,16 @@ async function startServer() {
     res.sendFile(path.join(ROOT_DIR, file));
   });
 
+  // Serve sitemap for Google Search Console
+  app.get('/sitemap.xml', (_req, res) => {
+    res.sendFile(path.join(ROOT_DIR, 'public', 'sitemap.xml'));
+  });
+
+  // Serve robots.txt if available
+  app.get('/robots.txt', (_req, res) => {
+    res.sendFile(path.join(ROOT_DIR, 'public', 'robots.txt'));
+  });
+  
   // Health check
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, storage: store.getInfo() });
