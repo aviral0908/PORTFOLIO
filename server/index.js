@@ -33,10 +33,12 @@ async function startServer() {
   const store = await createStorage();
   const app = express();
 
-  // Serve robots.txt
+// Serve robots.txt
 app.get('/robots.txt', (req, res) => {
-  res.type('text/plain');
-  res.sendFile(path.join(ROOT_DIR, 'public', 'robots.txt'));
+  res.setHeader('Content-Type', 'text/plain');
+  res.status(200).send(
+    'User-agent: *\nAllow: /\n\nSitemap: https://portfolio-5929.onrender.com/sitemap.xml'
+  );
 });
 
 // Serve sitemap.xml
