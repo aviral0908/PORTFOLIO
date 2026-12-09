@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import path from 'node:path';
+import fs from 'node:fs';
 import { createStorage } from './storage/index.js';
 import {
   checkAdminPassword,
@@ -23,14 +24,32 @@ import {
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = process.cwd();
+const SITEMAP_PATH = path.join(ROOT_DIR, 'public', 'sitemap.xml');
+console.log('[SEO] Root:', ROOT_DIR);
+console.log('[SEO] Sitemap exists:', fs.existsSync(SITEMAP_PATH));
 const UPLOADS_DIR = path.resolve(ROOT_DIR, 'server', 'uploads');
 
 async function startServer() {
   const store = await createStorage();
   const app = express();
 
+  // Serve robots.txt
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.sendFile(path.join(ROOT_DIR, 'public', 'robots.txt'));
+});
+
+// Serve sitemap.xml
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.sendFile(path.join(ROOT_DIR, 'public', 'sitemap.xml'));
+});
+
   app.use(cors({ origin: true, credentials: true }));
   app.use(express.json({ limit: '12mb' }));
+
+ 
+
 
   // Serve local uploads if used
   app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '7d' }));
