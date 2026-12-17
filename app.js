@@ -16,8 +16,8 @@
   };
 
   const STORAGE_KEYS = {
-    theme: 'portfolio_theme',
-    localCache: 'portfolio_local_cache_v1',
+    theme: 'portfolio_theme_v2',
+    localCache: 'portfolio_local_cache_v2',
     localMessages: 'portfolio_local_messages_v1',
     pinHash: 'portfolio_admin_pin_hash_v1',
     sessionUnlocked: 'portfolio_admin_unlocked_v1',
@@ -390,6 +390,10 @@
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;')
       .replaceAll("'", '&#39;');
+  }
+
+  function cleanBullet(text) {
+    return String(text ?? '').replace(/^\s*[•\-\*]\s*/, '').trim();
   }
 
   function safeUrl(url) {
@@ -1272,7 +1276,7 @@
             ${
               item.highlights && item.highlights.length
                 ? `<ul class="timeline-bullets">${item.highlights
-                    .map((h) => `<li>${escapeHtml(h)}</li>`)
+                    .map((h) => `<li>${escapeHtml(cleanBullet(h))}</li>`)
                     .join('')}</ul>`
                 : ''
             }
@@ -1420,7 +1424,7 @@
           ${
             item.highlights && item.highlights.length
               ? `<ul class="leadership-bullets">${item.highlights
-                  .map((h) => `<li>${escapeHtml(h)}</li>`)
+                  .map((h) => `<li>${escapeHtml(cleanBullet(h))}</li>`)
                   .join('')}</ul>`
               : ''
           }
@@ -1472,6 +1476,13 @@
                   : ''
               }
               ${item.description ? `<p class="service-desc">${escapeHtml(item.description)}</p>` : ''}
+              ${
+                item.highlights && item.highlights.length
+                  ? `<ul class="timeline-bullets">${item.highlights
+                      .map((h) => `<li>${escapeHtml(cleanBullet(h))}</li>`)
+                      .join('')}</ul>`
+                  : ''
+              }
             </div>
           </div>
 
