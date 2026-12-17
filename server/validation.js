@@ -129,10 +129,13 @@ export function sanitizePortfolioPayload(input) {
       type: item?.type === 'education' ? 'education' : 'experience',
       title: cleanStr(item?.title, '', 140),
       organization: cleanStr(item?.organization, '', 140),
+      board: cleanStr(item?.board, '', 140),
       location: cleanStr(item?.location, '', 120),
       startDate: cleanStr(item?.startDate, '', 40),
       endDate: cleanStr(item?.endDate, '', 40),
       current: Boolean(item?.current),
+      statusOrScore: cleanStr(item?.statusOrScore, '', 60),
+      statusLabel: cleanStr(item?.statusLabel, '', 40),
       description: cleanStr(item?.description, '', 1000),
       highlights: cleanStringArray(item?.highlights, 10, 240),
     }))
@@ -140,16 +143,40 @@ export function sanitizePortfolioPayload(input) {
 
   const achievements = ensureArray(raw.achievements)
     .slice(0, 50)
-    .map((ach, idx) => ({
-      id: cleanStr(ach?.id, `ach-${idx + 1}`, 64),
-      title: cleanStr(ach?.title, '', 160),
-      issuer: cleanStr(ach?.issuer, '', 120),
-      date: cleanStr(ach?.date, '', 40),
-      badge: cleanStr(ach?.badge, 'Achievement', 40),
-      credentialUrl: cleanUrl(ach?.credentialUrl, ''),
-      description: cleanStr(ach?.description, '', 600),
-    }))
+    .map((ach, idx) => {
+      const rawProf = ach?.proficiency;
+      const numericProf =
+        rawProf !== undefined && rawProf !== null && rawProf !== '' ? Number(rawProf) : null;
+      const proficiency =
+        numericProf !== null && Number.isFinite(numericProf)
+          ? Math.min(100, Math.max(0, Math.round(numericProf)))
+          : null;
+      return {
+        id: cleanStr(ach?.id, `ach-${idx + 1}`, 64),
+        title: cleanStr(ach?.title, '', 160),
+        issuer: cleanStr(ach?.issuer, '', 120),
+        date: cleanStr(ach?.date, '', 40),
+        badge: cleanStr(ach?.badge, 'Achievement', 40),
+        metricValue: cleanStr(ach?.metricValue, '', 40),
+        metricLabel: cleanStr(ach?.metricLabel, '', 100),
+        proficiency,
+        credentialUrl: cleanUrl(ach?.credentialUrl, ''),
+        description: cleanStr(ach?.description, '', 600),
+      };
+    })
     .filter((ach) => ach.title);
+
+  const leadership = ensureArray(raw.leadership)
+    .slice(0, 30)
+    .map((item, idx) => ({
+      id: cleanStr(item?.id, `lead-${idx + 1}`, 64),
+      title: cleanStr(item?.title, '', 140),
+      organization: cleanStr(item?.organization, '', 140),
+      period: cleanStr(item?.period, '', 60),
+      description: cleanStr(item?.description, '', 600),
+      highlights: cleanStringArray(item?.highlights, 10, 240),
+    }))
+    .filter((item) => item.title);
 
   const testimonials = ensureArray(raw.testimonials)
     .slice(0, 40)
@@ -204,6 +231,7 @@ export function sanitizePortfolioPayload(input) {
     projects,
     timeline,
     achievements,
+    leadership,
     testimonials,
     contact,
     settings,

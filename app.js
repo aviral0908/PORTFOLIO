@@ -203,50 +203,95 @@
         {
           id: 'tl-3',
           type: 'education',
-          title: 'B.Tech in Computer Science & Engineering',
-          organization: 'National Institute of Technology',
+          title: 'B.Tech — Computer Science Engineering',
+          organization: 'Maharana Pratap Engineering College, Kanpur',
+          board: 'AKTU University, Lucknow',
+          location: 'Kanpur, India',
+          startDate: '2023',
+          endDate: '2027 (Expected)',
+          current: true,
+          statusOrScore: 'In Progress',
+          statusLabel: 'Status',
+          description: '',
+          highlights: [],
+        },
+        {
+          id: 'tl-4',
+          type: 'education',
+          title: 'Intermediate — Class XII',
+          organization: 'Senior Secondary School',
+          board: 'CBSE Board',
           location: 'India',
-          startDate: '2018',
-          endDate: '2022',
+          startDate: '2022',
+          endDate: '2023',
           current: false,
-          description:
-            'Graduated with First Class Honors. Focused on Data Structures, Web Systems, and Database Management.',
-          highlights: [
-            'Lead Organizer for Annual Campus Web Hackathon (300+ participants).',
-            'Published capstone project on accessible browser-based learning tools.',
-          ],
+          statusOrScore: '91%',
+          statusLabel: 'Score',
+          description: '',
+          highlights: [],
         },
       ],
       achievements: [
+        {
+          id: 'ach-lc',
+          title: 'LeetCode',
+          issuer: 'Arrays, Trees, DP, Graphs',
+          date: 'Active',
+          badge: 'DSA Platform',
+          metricValue: '350+',
+          metricLabel: 'Problems Solved',
+          proficiency: 72,
+          credentialUrl: 'https://leetcode.com',
+          description: '',
+        },
+        {
+          id: 'ach-hr',
+          title: 'HackerRank',
+          issuer: '5-Star Rating — Top performer',
+          date: 'Active',
+          badge: 'DSA Platform',
+          metricValue: '5★',
+          metricLabel: 'Problem Solving & C++',
+          proficiency: 100,
+          credentialUrl: 'https://hackerrank.com',
+          description: '',
+        },
         {
           id: 'ach-1',
           title: 'AWS Certified Cloud Practitioner',
           issuer: 'Amazon Web Services',
           date: '2025',
           badge: 'Certification',
+          metricValue: '',
+          metricLabel: '',
+          proficiency: null,
           credentialUrl: 'https://aws.amazon.com/certification/',
           description:
             'Validated foundational expertise in cloud architecture, security, storage, and serverless deployments.',
         },
+      ],
+      leadership: [
         {
-          id: 'ach-2',
-          title: 'Winner — National FinTech Web Hackathon',
-          issuer: 'DevCon India',
-          date: '2024',
-          badge: '1st Place',
-          credentialUrl: '',
-          description:
-            'Built an accessible UPI expense-splitting web app in 36 hours out of 180+ competing teams.',
+          id: 'lead-1',
+          title: 'Technical Club Lead & Mentor',
+          organization: 'Campus Coding Society',
+          period: '2024 – Present',
+          description: '',
+          highlights: [
+            'Coordinated with faculty, administration, and external stakeholders.',
+            'Mentored junior students in DSA and competitive programming.',
+          ],
         },
         {
-          id: 'ach-3',
-          title: 'Meta Front-End Developer Professional Certificate',
-          issuer: 'Coursera / Meta',
-          date: '2023',
-          badge: 'Certification',
-          credentialUrl: 'https://coursera.org',
-          description:
-            'Completed comprehensive specialization covering modern frontend engineering, testing, and responsive systems.',
+          id: 'lead-2',
+          title: 'Event Coordinator',
+          organization: 'Annual Tech & Cultural Fest',
+          period: '2024 – 2025',
+          description: '',
+          highlights: [
+            'Coordinated technical fests and cultural programs.',
+            'Guided student teams across coding sprints and project showcases.',
+          ],
         },
       ],
       testimonials: [
@@ -314,7 +359,7 @@
       description: 'Connecting to Supabase...',
     },
     isAdmin: false,
-    darkMode: false,
+    darkMode: true,
     skillFilter: 'All',
     projectFilter: 'All',
     projectSearch: '',
@@ -390,6 +435,7 @@
       projects: Array.isArray(src.projects) ? src.projects : defaults.projects,
       timeline: Array.isArray(src.timeline) ? src.timeline : defaults.timeline,
       achievements: Array.isArray(src.achievements) ? src.achievements : defaults.achievements,
+      leadership: Array.isArray(src.leadership) ? src.leadership : defaults.leadership,
       testimonials: Array.isArray(src.testimonials) ? src.testimonials : defaults.testimonials,
       contact: {
         ...defaults.contact,
@@ -869,8 +915,10 @@
     renderServices();
     renderSkills();
     renderProjects();
-    renderTimeline();
+    renderExperience();
     renderAchievements();
+    renderLeadership();
+    renderEducation();
     renderTestimonials();
     renderContact();
     renderFloatingBar();
@@ -1186,33 +1234,18 @@
       : `<div class="empty-state">No matching projects found.</div>`;
   }
 
-  function renderTimeline() {
-    const all = state.portfolio.timeline;
-    $('timelineAdminBtn').innerHTML = state.isAdmin
-      ? `<button type="button" class="btn btn-primary btn-sm" data-open-admin="timeline:new">+ Add Entry</button>`
+  function renderExperience() {
+    const items = (state.portfolio.timeline || []).filter((item) => item.type !== 'education');
+    $('experienceAdminBtn').innerHTML = state.isAdmin
+      ? `<button type="button" class="btn btn-primary btn-sm" data-open-admin="timeline:new">+ Add Experience</button>`
       : '';
 
-    $('timelineFilters').innerHTML = ['all', 'experience', 'education']
-      .map(
-        (t) =>
-          `<button type="button" class="filter-pill ${
-            state.timelineFilter === t ? 'active' : ''
-          }" data-timeline-filter="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`
-      )
-      .join('');
-
-    const items =
-      state.timelineFilter === 'all'
-        ? all
-        : all.filter((item) => item.type === state.timelineFilter);
-
-    $('timelineList').innerHTML = items.length
+    $('experienceList').innerHTML = items.length
       ? items
-          .map((item) => {
-            const isEdu = item.type === 'education';
-            return `
+          .map(
+            (item) => `
         <div class="timeline-item">
-          <div class="timeline-dot ${isEdu ? 'edu' : ''}">${isEdu ? '🎓' : '💼'}</div>
+          <div class="timeline-dot">💼</div>
           <div class="card">
             ${
               state.isAdmin
@@ -1222,9 +1255,7 @@
                   </div>`
                 : ''
             }
-            <span class="pill">${isEdu ? 'Education' : 'Experience'}${
-              item.current ? ' • Current' : ''
-            }</span>
+            <span class="pill">Experience${item.current ? ' • Current' : ''}</span>
             <h3 class="card-title" style="margin-top:0.55rem">${escapeHtml(item.title)}</h3>
             <div class="timeline-meta">
               <span class="timeline-org">${escapeHtml(item.organization)}</span>
@@ -1246,22 +1277,81 @@
                 : ''
             }
           </div>
-        </div>`;
-          })
+        </div>`
+          )
           .join('')
-      : `<div class="empty-state">No experience or education entries yet.</div>`;
+      : `<div class="empty-state">No work experience entries yet.</div>`;
   }
 
   function renderAchievements() {
-    const list = state.portfolio.achievements;
+    const list = state.portfolio.achievements || [];
     $('achievementsAdminBtn').innerHTML = state.isAdmin
-      ? `<button type="button" class="btn btn-primary btn-sm" data-open-admin="achievements:new">+ Add Achievement</button>`
+      ? `<button type="button" class="btn btn-primary btn-sm" data-open-admin="achievements:new">+ Add Coding / Award</button>`
       : '';
 
     $('achievementsGrid').innerHTML = list.length
       ? list
-          .map((ach) => {
+          .map((ach, idx) => {
             const url = safeUrl(ach.credentialUrl);
+            const hasMetric =
+              Boolean(ach.metricValue) ||
+              (ach.proficiency !== null && ach.proficiency !== undefined && ach.proficiency !== '');
+            const useCyan = idx % 2 === 1;
+
+            if (hasMetric) {
+              const pct = Math.min(100, Math.max(0, Number(ach.proficiency) || 0));
+              return `
+        <article class="card coding-card">
+          ${
+            state.isAdmin
+              ? `<div class="card-admin-actions">
+                  <button type="button" class="mini-btn" data-open-admin="achievements:${escapeHtml(ach.id)}">Edit</button>
+                  <button type="button" class="mini-btn danger" data-delete-item="achievements:${escapeHtml(ach.id)}">✕</button>
+                </div>`
+              : ''
+          }
+          <div class="coding-top">
+            <div class="coding-title-wrap">
+              <div class="coding-icon-box">${getSvgIcon(useCyan ? 'database' : 'code')}</div>
+              <div>
+                <div class="coding-name">${escapeHtml(ach.title)}</div>
+                <div class="coding-sub">${escapeHtml(ach.issuer)}</div>
+              </div>
+            </div>
+            ${
+              url
+                ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="coding-profile-link ${
+                    useCyan ? 'cyan' : ''
+                  }">View Profile ↗</a>`
+                : ''
+            }
+          </div>
+
+          ${
+            ach.metricValue
+              ? `<div class="coding-metric-row">
+                  <span class="coding-metric-val">${escapeHtml(ach.metricValue)}</span>
+                  <span class="coding-metric-lbl">${escapeHtml(ach.metricLabel || '')}</span>
+                </div>`
+              : ''
+          }
+
+          ${
+            ach.proficiency !== null && ach.proficiency !== undefined && ach.proficiency !== ''
+              ? `<div class="coding-prof-block">
+                  <div class="coding-prof-row">
+                    <span>PROFICIENCY</span>
+                    <span>${pct}%</span>
+                  </div>
+                  <div class="coding-bar-track">
+                    <div class="coding-bar-fill ${useCyan ? 'cyan' : ''}" style="width:${pct}%"></div>
+                  </div>
+                </div>`
+              : ''
+          }
+        </article>`;
+            }
+
             return `
         <article class="card">
           ${
@@ -1273,11 +1363,11 @@
               : ''
           }
           <div style="display:flex;align-items:center;gap:0.5rem">
-            <span class="pill" style="color:var(--primary)">🏆 ${escapeHtml(ach.badge || 'Achievement')}</span>
+            <span class="pill" style="color:var(--accent-mint)">🏆 ${escapeHtml(ach.badge || 'Achievement')}</span>
             ${ach.date ? `<span class="project-year">${escapeHtml(ach.date)}</span>` : ''}
           </div>
           <h3 class="card-title" style="margin-top:0.85rem">${escapeHtml(ach.title)}</h3>
-          <div style="font-size:0.8rem;font-weight:700;color:var(--primary);margin-top:0.2rem">${escapeHtml(
+          <div style="font-size:0.8rem;font-weight:700;color:var(--accent-cyan);margin-top:0.2rem">${escapeHtml(
             ach.issuer
           )}</div>
           ${ach.description ? `<p class="service-desc">${escapeHtml(ach.description)}</p>` : ''}
@@ -1285,13 +1375,115 @@
             url
               ? `<a href="${escapeHtml(
                   url
-                )}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:0.85rem;font-size:0.78rem;font-weight:700;color:var(--primary)">Verify Credential ↗</a>`
+                )}" target="_blank" rel="noopener noreferrer" class="coding-profile-link" style="display:inline-block;margin-top:0.85rem">Verify Credential ↗</a>`
               : ''
           }
         </article>`;
           })
           .join('')
-      : `<div class="empty-state">No achievements or certifications yet.</div>`;
+      : `<div class="empty-state">No coding achievements or certifications yet.</div>`;
+  }
+
+  function renderLeadership() {
+    const list = state.portfolio.leadership || [];
+    $('leadershipAdminBtn').innerHTML = state.isAdmin
+      ? `<button type="button" class="btn btn-primary btn-sm" data-open-admin="leadership:new">+ Add Leadership</button>`
+      : '';
+
+    $('leadershipGrid').innerHTML = list.length
+      ? list
+          .map(
+            (item) => `
+        <article class="card">
+          ${
+            state.isAdmin
+              ? `<div class="card-admin-actions">
+                  <button type="button" class="mini-btn" data-open-admin="leadership:${escapeHtml(item.id)}">Edit</button>
+                  <button type="button" class="mini-btn danger" data-delete-item="leadership:${escapeHtml(item.id)}">✕</button>
+                </div>`
+              : ''
+          }
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap">
+            <div>
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              ${
+                item.organization
+                  ? `<div style="font-size:0.8rem;font-weight:600;color:var(--accent-cyan);margin-top:0.2rem">${escapeHtml(
+                      item.organization
+                    )}</div>`
+                  : ''
+              }
+            </div>
+            ${item.period ? `<span class="project-year">${escapeHtml(item.period)}</span>` : ''}
+          </div>
+          ${item.description ? `<p class="service-desc">${escapeHtml(item.description)}</p>` : ''}
+          ${
+            item.highlights && item.highlights.length
+              ? `<ul class="leadership-bullets">${item.highlights
+                  .map((h) => `<li>${escapeHtml(h)}</li>`)
+                  .join('')}</ul>`
+              : ''
+          }
+        </article>`
+          )
+          .join('')
+      : `<div class="empty-state">No leadership roles added yet.</div>`;
+  }
+
+  function renderEducation() {
+    const items = (state.portfolio.timeline || []).filter((item) => item.type === 'education');
+    $('educationAdminBtn').innerHTML = state.isAdmin
+      ? `<button type="button" class="btn btn-primary btn-sm" data-open-admin="timeline:new-edu">+ Add Education</button>`
+      : '';
+
+    $('educationList').innerHTML = items.length
+      ? items
+          .map((item, idx) => {
+            const statusText =
+              item.statusOrScore || (item.current ? 'In Progress' : 'Completed');
+            const statusLabel =
+              item.statusLabel || (item.current ? 'Status' : 'Result');
+            const isScore = /\d|%/.test(statusText) && !item.current;
+            const dates =
+              item.startDate || item.endDate
+                ? `${item.startDate}${item.startDate && (item.endDate || item.current) ? ' – ' : ''}${
+                    item.endDate || (item.current ? 'Present' : '')
+                  }`
+                : '';
+
+            return `
+        <article class="card edu-card">
+          ${
+            state.isAdmin
+              ? `<div class="card-admin-actions">
+                  <button type="button" class="mini-btn" data-open-admin="timeline:${escapeHtml(item.id)}">Edit</button>
+                  <button type="button" class="mini-btn danger" data-delete-item="timeline:${escapeHtml(item.id)}">✕</button>
+                </div>`
+              : ''
+          }
+          <div class="edu-left">
+            <div class="edu-icon-box">${idx === 0 ? '🎓' : '📘'}</div>
+            <div>
+              <h3 class="edu-title">${escapeHtml(item.title)}</h3>
+              <div class="edu-org">${escapeHtml(item.organization)}</div>
+              ${
+                item.board || item.location
+                  ? `<div class="edu-board">${escapeHtml(item.board || item.location)}</div>`
+                  : ''
+              }
+              ${item.description ? `<p class="service-desc">${escapeHtml(item.description)}</p>` : ''}
+            </div>
+          </div>
+
+          <div class="edu-right">
+            <div class="edu-status-val ${isScore ? 'score' : ''}">${escapeHtml(statusText)}</div>
+            <div class="edu-status-lbl">${escapeHtml(statusLabel)}</div>
+            ${dates ? `<div class="edu-dates">${escapeHtml(dates)}</div>` : ''}
+          </div>
+        </article>`;
+          })
+          .join('')
+      : `<div class="empty-state">No academic background entries yet.</div>`;
   }
 
   function renderTestimonials() {
@@ -1447,8 +1639,9 @@
     { id: 'services', label: 'Services' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
-    { id: 'timeline', label: 'Experience' },
-    { id: 'achievements', label: 'Achievements' },
+    { id: 'timeline', label: 'Exp & Education' },
+    { id: 'achievements', label: 'Coding & Awards' },
+    { id: 'leadership', label: 'Leadership' },
     { id: 'testimonials', label: 'Testimonials' },
     { id: 'contact', label: 'Contact' },
     { id: 'messages', label: 'Inbox' },
@@ -1853,24 +2046,30 @@
 
     if (state.activeTab === 'timeline') {
       if (state.editingItemId) {
-        const existing =
-          state.editingItemId === 'new' ? null : p.timeline.find((t) => t.id === state.editingItemId);
+        const isNewEdu = state.editingItemId === 'new-edu';
+        const isNew = state.editingItemId === 'new' || isNewEdu;
+        const existing = isNew
+          ? null
+          : p.timeline.find((t) => t.id === state.editingItemId);
         const tl = existing || {
           id: createId('tl'),
-          type: 'experience',
+          type: isNewEdu ? 'education' : 'experience',
           title: '',
           organization: '',
+          board: '',
           location: '',
           startDate: '',
           endDate: '',
           current: false,
+          statusOrScore: '',
+          statusLabel: '',
           description: '',
           highlights: [],
         };
         body.innerHTML = `
           <form id="tlForm" class="stack-md">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong>${existing ? 'Edit Timeline Entry' : 'Add Experience / Education'}</strong>
+              <strong>${existing ? 'Edit Experience / Education' : 'Add Experience / Education'}</strong>
               <button type="button" id="cancelItemBtn" class="btn btn-outline btn-xs">Cancel</button>
             </div>
             <div class="form-row-2">
@@ -1880,22 +2079,26 @@
                   <option value="education" ${tl.type === 'education' ? 'selected' : ''}>Education</option>
                 </select>
               </div>
-              <div class="field"><label>Role / Degree Title *</label><input id="tlTitle" required value="${escapeHtml(tl.title)}" /></div>
+              <div class="field"><label>Role / Degree Title *</label><input id="tlTitle" required value="${escapeHtml(tl.title)}" placeholder="e.g. B.Tech — Computer Science Engineering" /></div>
             </div>
             <div class="form-row-2">
-              <div class="field"><label>Company / University *</label><input id="tlOrg" required value="${escapeHtml(tl.organization)}" /></div>
-              <div class="field"><label>Location</label><input id="tlLoc" value="${escapeHtml(tl.location)}" /></div>
+              <div class="field"><label>Company / College *</label><input id="tlOrg" required value="${escapeHtml(tl.organization)}" /></div>
+              <div class="field"><label>University / Board / Location</label><input id="tlBoard" value="${escapeHtml(tl.board || tl.location || '')}" placeholder="e.g. AKTU University, Lucknow" /></div>
             </div>
             <div class="form-row-3">
-              <div class="field"><label>Start Date</label><input id="tlStart" value="${escapeHtml(tl.startDate)}" placeholder="Jan 2024" /></div>
-              <div class="field"><label>End Date</label><input id="tlEnd" value="${escapeHtml(tl.endDate)}" placeholder="Dec 2025" /></div>
+              <div class="field"><label>Start Year / Date</label><input id="tlStart" value="${escapeHtml(tl.startDate)}" placeholder="2023" /></div>
+              <div class="field"><label>End Year / Date</label><input id="tlEnd" value="${escapeHtml(tl.endDate)}" placeholder="2027 (Expected)" /></div>
               <label style="display:flex;align-items:center;gap:0.45rem;margin-top:1.4rem;font-size:0.8rem;font-weight:600">
                 <input id="tlCurr" type="checkbox" ${tl.current ? 'checked' : ''} /> Currently here
               </label>
             </div>
-            <div class="field"><label>Description</label><textarea id="tlDesc" rows="3">${escapeHtml(tl.description)}</textarea></div>
+            <div class="form-row-2">
+              <div class="field"><label>Status / Score Highlight (for Education card)</label><input id="tlScore" value="${escapeHtml(tl.statusOrScore || '')}" placeholder="In Progress, 91%, 8.8 CGPA" /></div>
+              <div class="field"><label>Highlight Label</label><input id="tlScoreLbl" value="${escapeHtml(tl.statusLabel || '')}" placeholder="Status, Score, CGPA" /></div>
+            </div>
+            <div class="field"><label>Description</label><textarea id="tlDesc" rows="2">${escapeHtml(tl.description)}</textarea></div>
             <div class="field"><label>Key Highlights (one per line)</label><textarea id="tlHigh" rows="3">${escapeHtml((tl.highlights || []).join('\n'))}</textarea></div>
-            <div><button type="submit" class="btn btn-primary">Save Timeline Entry</button></div>
+            <div><button type="submit" class="btn btn-primary">Save Entry Permanently</button></div>
           </form>`;
 
         $('cancelItemBtn').addEventListener('click', () => {
@@ -1904,15 +2107,19 @@
         });
         $('tlForm').addEventListener('submit', async (e) => {
           e.preventDefault();
+          const boardVal = $('tlBoard').value.trim();
           const updated = {
             ...tl,
             type: $('tlType').value === 'education' ? 'education' : 'experience',
             title: $('tlTitle').value.trim(),
             organization: $('tlOrg').value.trim(),
-            location: $('tlLoc').value.trim(),
+            board: boardVal,
+            location: boardVal,
             startDate: $('tlStart').value.trim(),
             endDate: $('tlEnd').value.trim(),
             current: $('tlCurr').checked,
+            statusOrScore: $('tlScore').value.trim(),
+            statusLabel: $('tlScoreLbl').value.trim(),
             description: $('tlDesc').value.trim(),
             highlights: $('tlHigh')
               .value.split('\n')
@@ -1956,27 +2163,35 @@
           title: '',
           issuer: '',
           date: new Date().getFullYear().toString(),
-          badge: 'Certification',
+          badge: 'DSA Platform',
+          metricValue: '',
+          metricLabel: '',
+          proficiency: '',
           credentialUrl: '',
           description: '',
         };
         body.innerHTML = `
           <form id="achForm" class="stack-md">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong>${existing ? 'Edit Achievement' : 'Add Achievement'}</strong>
+              <strong>${existing ? 'Edit Coding / Achievement' : 'Add Coding Platform or Certification'}</strong>
               <button type="button" id="cancelItemBtn" class="btn btn-outline btn-xs">Cancel</button>
             </div>
             <div class="form-row-2">
-              <div class="field"><label>Title *</label><input id="achTitle" required value="${escapeHtml(ach.title)}" /></div>
-              <div class="field"><label>Issuer *</label><input id="achIssuer" required value="${escapeHtml(ach.issuer)}" /></div>
+              <div class="field"><label>Platform / Award Title *</label><input id="achTitle" required value="${escapeHtml(ach.title)}" placeholder="e.g. LeetCode, HackerRank, AWS Cert" /></div>
+              <div class="field"><label>Subtitle / Issuer *</label><input id="achIssuer" required value="${escapeHtml(ach.issuer)}" placeholder="e.g. Arrays, Trees, DP, Graphs" /></div>
+            </div>
+            <div class="form-row-3">
+              <div class="field"><label>Hero Stat (for Coding card)</label><input id="achMetricVal" value="${escapeHtml(ach.metricValue || '')}" placeholder="e.g. 350+ or 5★" /></div>
+              <div class="field"><label>Stat Label</label><input id="achMetricLbl" value="${escapeHtml(ach.metricLabel || '')}" placeholder="e.g. Problems Solved" /></div>
+              <div class="field"><label>Proficiency % (0-100)</label><input id="achProf" type="number" min="0" max="100" value="${ach.proficiency ?? ''}" placeholder="72" /></div>
             </div>
             <div class="form-row-3">
               <div class="field"><label>Badge</label><input id="achBadge" value="${escapeHtml(ach.badge)}" /></div>
-              <div class="field"><label>Year / Date</label><input id="achDate" value="${escapeHtml(ach.date)}" /></div>
-              <div class="field"><label>Credential URL</label><input id="achUrl" value="${escapeHtml(ach.credentialUrl)}" /></div>
+              <div class="field"><label>Year / Status</label><input id="achDate" value="${escapeHtml(ach.date)}" /></div>
+              <div class="field"><label>Profile / Credential URL</label><input id="achUrl" value="${escapeHtml(ach.credentialUrl)}" placeholder="https://..." /></div>
             </div>
-            <div class="field"><label>Description</label><textarea id="achDesc" rows="3">${escapeHtml(ach.description)}</textarea></div>
-            <div><button type="submit" class="btn btn-primary">Save Achievement</button></div>
+            <div class="field"><label>Description (for Certifications/Awards)</label><textarea id="achDesc" rows="2">${escapeHtml(ach.description)}</textarea></div>
+            <div><button type="submit" class="btn btn-primary">Save Achievement Permanently</button></div>
           </form>`;
         $('cancelItemBtn').addEventListener('click', () => {
           state.editingItemId = null;
@@ -1984,10 +2199,14 @@
         });
         $('achForm').addEventListener('submit', async (e) => {
           e.preventDefault();
+          const rawProf = $('achProf').value.trim();
           const updated = {
             ...ach,
             title: $('achTitle').value.trim(),
             issuer: $('achIssuer').value.trim(),
+            metricValue: $('achMetricVal').value.trim(),
+            metricLabel: $('achMetricLbl').value.trim(),
+            proficiency: rawProf === '' ? null : Math.min(100, Math.max(0, Number(rawProf) || 0)),
             badge: $('achBadge').value.trim() || 'Achievement',
             date: $('achDate').value.trim(),
             credentialUrl: $('achUrl').value.trim(),
@@ -2008,9 +2227,82 @@
 
       body.innerHTML = renderCollectionListHtml(
         'achievements',
-        `Achievements & Certifications (${p.achievements.length})`,
-        '+ Add Achievement',
-        p.achievements.map((a) => ({ id: a.id, title: a.title, sub: `${a.issuer} • ${a.date}` }))
+        `Coding Platforms & Certifications (${p.achievements.length})`,
+        '+ Add Coding / Award',
+        p.achievements.map((a) => ({
+          id: a.id,
+          title: a.title,
+          sub: a.metricValue ? `${a.metricValue} ${a.metricLabel || ''} • ${a.issuer}` : `${a.issuer} • ${a.date}`,
+        }))
+      );
+      return;
+    }
+
+    if (state.activeTab === 'leadership') {
+      if (state.editingItemId) {
+        const existing =
+          state.editingItemId === 'new'
+            ? null
+            : (p.leadership || []).find((l) => l.id === state.editingItemId);
+        const lead = existing || {
+          id: createId('lead'),
+          title: '',
+          organization: '',
+          period: '',
+          description: '',
+          highlights: [],
+        };
+        body.innerHTML = `
+          <form id="leadForm" class="stack-md">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>${existing ? 'Edit Leadership Role' : 'Add Leadership Role'}</strong>
+              <button type="button" id="cancelItemBtn" class="btn btn-outline btn-xs">Cancel</button>
+            </div>
+            <div class="form-row-2">
+              <div class="field"><label>Role / Title *</label><input id="leadTitle" required value="${escapeHtml(lead.title)}" /></div>
+              <div class="field"><label>Club / Event / Organization</label><input id="leadOrg" value="${escapeHtml(lead.organization)}" /></div>
+            </div>
+            <div class="field"><label>Period</label><input id="leadPeriod" value="${escapeHtml(lead.period)}" placeholder="2024 – Present" /></div>
+            <div class="field"><label>Bullet Highlights (one per line)</label><textarea id="leadBullets" rows="4">${escapeHtml((lead.highlights || []).join('\n'))}</textarea></div>
+            <div><button type="submit" class="btn btn-primary">Save Leadership Permanently</button></div>
+          </form>`;
+        $('cancelItemBtn').addEventListener('click', () => {
+          state.editingItemId = null;
+          renderDrawerBody();
+        });
+        $('leadForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const updated = {
+            ...lead,
+            title: $('leadTitle').value.trim(),
+            organization: $('leadOrg').value.trim(),
+            period: $('leadPeriod').value.trim(),
+            description: '',
+            highlights: $('leadBullets')
+              .value.split('\n')
+              .map((s) => s.trim())
+              .filter(Boolean),
+          };
+          const list = p.leadership || [];
+          const next = existing
+            ? list.map((l) => (l.id === updated.id ? updated : l))
+            : [updated, ...list];
+          await persistPortfolio({ ...p, leadership: next })
+            .then(() => {
+              state.editingItemId = null;
+              renderDrawerBody();
+            })
+            .catch(() => {});
+        });
+        return;
+      }
+
+      const list = p.leadership || [];
+      body.innerHTML = renderCollectionListHtml(
+        'leadership',
+        `Leadership & Community (${list.length})`,
+        '+ Add Leadership',
+        list.map((l) => ({ id: l.id, title: l.title, sub: `${l.organization} ${l.period ? `• ${l.period}` : ''}` }))
       );
       return;
     }
@@ -2688,8 +2980,7 @@
 
   async function init() {
     const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+    applyTheme(savedTheme ? savedTheme === 'dark' : true);
 
     state.isAdmin = sessionStorage.getItem(STORAGE_KEYS.sessionUnlocked) === 'true';
 

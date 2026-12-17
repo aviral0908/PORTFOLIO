@@ -1,51 +1,67 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aviral Shukla | Portfolio - Web Developer</title>
     <meta name="description" content="Welcome to the official portfolio of Aviral Shukla. Explore my skills and projects." />
+    <meta name="author" content="Aviral Shukla" />
+    <meta property="og:title" content="Aviral Shukla | Personal Portfolio" />
+    <meta name="google-site-verification" content="nHnivK0S2uznjEuxVP2VrXeFWoxnSwPWiSMd1DyCGQE" />
 
-  <meta name="author" content="Aviral Shukla" />
-
-  <meta property="og:title" content="Aviral Shukla | Personal Portfolio"/>
-   
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <meta name="google-site-verification" content="nHnivK0S2uznjEuxVP2VrXeFWoxnSwPWiSMd1DyCGQE" />
   </head>
   <body id="top" class="portfolio-loading">
     <div id="initialLoader" class="initial-loader" aria-live="polite">
       <div class="loader-spinner" aria-hidden="true"></div>
       <span>Loading portfolio...</span>
     </div>
+
     <!-- =======================================================================
-         1. STICKY NAVBAR & MOBILE DRAWER
+         1. STICKY COSMIC NAVBAR & MOBILE DRAWER
     ======================================================================= -->
     <header class="navbar">
       <div class="container navbar-inner">
         <a href="#top" class="brand">
-          <span class="brand-badge" id="navInitials"></span>
+          <span class="code-mark" aria-hidden="true">&lt;&gt;</span>
+          <span class="brand-badge hidden" id="navInitials"></span>
           <span class="brand-name" id="navName"></span>
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
-          <a href="#timeline">Experience</a>
+          <a href="#experience">Experience</a>
           <a href="#achievements">Achievements</a>
-          <a href="#testimonials">Testimonials</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#education">Education</a>
+          <a href="#testimonials">Reviews</a>
           <a href="#contact">Contact</a>
         </nav>
 
         <div class="nav-actions">
+          <a href="#contact" class="btn btn-pill-cyan btn-sm hide-xs">Get In Touch</a>
+
+          <button
+            type="button"
+            id="navResumeBtn"
+            class="icon-btn hide-xs"
+            title="Download Resume"
+            aria-label="Download Resume"
+          >
+            <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </button>
+
           <button
             type="button"
             id="themeToggleBtn"
@@ -54,15 +70,6 @@
             title="Toggle Dark / Light Mode"
           >
             <span id="themeIcon"></span>
-          </button>
-
-          <button type="button" id="navResumeBtn" class="btn btn-primary btn-sm hide-xs">
-            <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span>Resume</span>
           </button>
 
           <!-- Subtle Edit Lock Button (Visitors see clean lock icon; Admin sees Panel + Lock) -->
@@ -119,9 +126,11 @@
           <a href="#services">Services</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
-          <a href="#timeline">Experience</a>
+          <a href="#experience">Experience</a>
           <a href="#achievements">Achievements</a>
-          <a href="#testimonials">Testimonials</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#education">Education</a>
+          <a href="#testimonials">Reviews</a>
           <a href="#contact">Contact</a>
         </nav>
         <button type="button" id="mobileResumeBtn" class="btn btn-primary btn-full">
@@ -132,14 +141,15 @@
 
     <main id="mainContent">
       <!-- =====================================================================
-           2. HERO / PROFILE SECTION
+           01 / ABOUT ME — HERO SECTION
       ===================================================================== -->
-      <section id="about" class="hero-section bg-grid">
+      <section id="about" class="hero-section">
         <div class="blob blob-1" aria-hidden="true"></div>
         <div class="blob blob-2" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="hero-text">
             <div class="badge-row" id="heroBadges"></div>
+            <span class="eyebrow hero-eyebrow">01 / ABOUT ME</span>
             <h1 class="hero-title">
               Hi, I&apos;m <span class="gradient-text" id="heroName"></span>
             </h1>
@@ -163,7 +173,7 @@
                 </svg>
                 Download Resume
               </button>
-              <a href="#contact" class="btn btn-ghost">Let&apos;s Talk</a>
+              <a href="#contact" class="btn btn-pill-cyan">Get In Touch</a>
             </div>
 
             <div class="social-row" id="heroSocials"></div>
@@ -179,14 +189,14 @@
       </section>
 
       <!-- =====================================================================
-           3. SERVICES SECTION
+           02 / SERVICES
       ===================================================================== -->
       <section id="services" class="section">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Services</span>
-              <h2 class="section-title">How I Can Help You Build</h2>
+              <span class="eyebrow">02 / SERVICES</span>
+              <h2 class="section-title">What I <span class="accent-cyan">Build</span></h2>
               <p class="section-sub">
                 End-to-end engineering from clean visual design to reliable backend deployment.
               </p>
@@ -198,14 +208,14 @@
       </section>
 
       <!-- =====================================================================
-           4. SKILLS SECTION
+           03 / SKILLS & STACK
       ===================================================================== -->
-      <section id="skills" class="section section-alt">
+      <section id="skills" class="section section-glow">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Skills &amp; Stack</span>
-              <h2 class="section-title">Technologies I Work With</h2>
+              <span class="eyebrow">03 / SKILLS &amp; STACK</span>
+              <h2 class="section-title">Technical <span class="accent-mint">Skills</span></h2>
             </div>
             <div id="skillsAdminBtn"></div>
           </div>
@@ -215,14 +225,14 @@
       </section>
 
       <!-- =====================================================================
-           5. WEBSITES / PROJECTS SECTION (Problem-Solution + Live & GitHub)
+           04 / FEATURED PROJECTS (Problem-Solution + Live & GitHub)
       ===================================================================== -->
       <section id="projects" class="section">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Websites &amp; Projects</span>
-              <h2 class="section-title">Featured Work &amp; Case Studies</h2>
+              <span class="eyebrow">04 / FEATURED WORK</span>
+              <h2 class="section-title">Featured <span class="accent-cyan">Projects</span></h2>
               <p class="section-sub">
                 Real-world web products engineered with clear problem-to-solution architecture.
               </p>
@@ -251,49 +261,82 @@
       </section>
 
       <!-- =====================================================================
-           6. EXPERIENCE & EDUCATION TIMELINE
+           05 / WORK EXPERIENCE
       ===================================================================== -->
-      <section id="timeline" class="section section-alt">
+      <section id="experience" class="section section-glow">
         <div class="container container-narrow">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Journey</span>
-              <h2 class="section-title">Experience &amp; Education</h2>
+              <span class="eyebrow">05 / WORK HISTORY</span>
+              <h2 class="section-title">Work <span class="accent-mint">Experience</span></h2>
             </div>
-            <div class="head-controls">
-              <div id="timelineFilters" class="filter-row"></div>
-              <div id="timelineAdminBtn"></div>
-            </div>
+            <div id="experienceAdminBtn"></div>
           </div>
-          <div id="timelineList" class="timeline-list"></div>
+          <div id="experienceList" class="timeline-list"></div>
         </div>
       </section>
 
       <!-- =====================================================================
-           7. ACHIEVEMENTS & CERTIFICATIONS
+           06 / DSA & COMPETITIVE CODING — CODING ACHIEVEMENTS & CERTIFICATIONS
       ===================================================================== -->
-      <section id="achievements" class="section">
+      <section id="achievements" class="section section-glow">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Credentials &amp; Recognition</span>
-              <h2 class="section-title">Achievements &amp; Certifications</h2>
+              <span class="eyebrow">06 / DSA &amp; COMPETITIVE CODING</span>
+              <h2 class="section-title">Coding <span class="accent-mint">Achievements</span></h2>
+              <p class="section-sub">
+                Consistent problem-solving across top competitive coding platforms, alongside
+                verified technical certifications and awards.
+              </p>
             </div>
             <div id="achievementsAdminBtn"></div>
           </div>
-          <div id="achievementsGrid" class="grid-3"></div>
+          <div id="achievementsGrid" class="grid-2"></div>
         </div>
       </section>
 
       <!-- =====================================================================
-           8. TESTIMONIALS (Open for Client & Peer Reviews)
+           07 / LEADERSHIP & COMMUNITY
       ===================================================================== -->
-      <section id="testimonials" class="section section-alt">
+      <section id="leadership" class="section">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Social Proof</span>
-              <h2 class="section-title">What Clients &amp; Peers Say</h2>
+              <span class="eyebrow">07 / LEADERSHIP</span>
+              <h2 class="section-title">Leadership &amp; <span class="accent-cyan">Community</span></h2>
+            </div>
+            <div id="leadershipAdminBtn"></div>
+          </div>
+          <div id="leadershipGrid" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           08 / EDUCATION — ACADEMIC BACKGROUND
+      ===================================================================== -->
+      <section id="education" class="section section-glow">
+        <div class="container container-narrow">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">08 / EDUCATION</span>
+              <h2 class="section-title">Academic <span class="accent-cyan">Background</span></h2>
+            </div>
+            <div id="educationAdminBtn"></div>
+          </div>
+          <div id="educationList" class="edu-stack"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           09 / SOCIAL PROOF — TESTIMONIALS (Open for Client & Peer Reviews)
+      ===================================================================== -->
+      <section id="testimonials" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">09 / SOCIAL PROOF</span>
+              <h2 class="section-title">What Clients &amp; <span class="accent-mint">Peers Say</span></h2>
             </div>
             <div class="head-controls">
               <a href="#clientReviewCard" id="jumpReviewBtn" class="btn btn-outline btn-sm">
@@ -361,14 +404,14 @@
       </section>
 
       <!-- =====================================================================
-           9. CONTACT DETAILS & CONTACT FORM
+           10 / CONTACT DETAILS & CONTACT FORM
       ===================================================================== -->
-      <section id="contact" class="section">
+      <section id="contact" class="section section-glow">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Get In Touch</span>
-              <h2 class="section-title">Let&apos;s Build Something Together</h2>
+              <span class="eyebrow">10 / GET IN TOUCH</span>
+              <h2 class="section-title">Let&apos;s Build <span class="accent-cyan">Something Great</span></h2>
               <p class="section-sub">
                 Have a website idea, freelance project, or role in mind? Drop a message below.
               </p>
@@ -419,7 +462,7 @@
     </main>
 
     <!-- =======================================================================
-         10. FOOTER
+         FOOTER
     ======================================================================= -->
     <footer class="footer">
       <div class="container footer-inner">
@@ -430,6 +473,8 @@
         <div class="footer-links">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#education">Education</a>
           <a href="#contact">Contact</a>
           <button type="button" id="footerAdminBtn" class="btn btn-outline btn-xs">
             Admin Mode
